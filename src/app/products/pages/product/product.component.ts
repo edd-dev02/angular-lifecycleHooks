@@ -15,6 +15,9 @@ AfterViewInit,
 AfterViewChecked,
 OnDestroy {
 
+  public isProductVisible: boolean = false;
+  public currentPrice: number = 10;
+
   constructor() {
     console.log("constructor");
   }
@@ -31,14 +34,17 @@ OnDestroy {
     console.log("ngDoCheck");
   }
 
+  // Se inicializa el contenido
   ngAfterContentInit(): void {
     console.log("ngAfterContentInit");
   }
 
+  // Ocurre después de la verificación de inicialización del contenido
   ngAfterContentChecked(): void {
     console.log("ngAfterContentChecked");
   }
 
+  // Los After los podemos utilizar después de que cambia algo en la pantala
   ngAfterViewInit(): void {
     console.log("ngAfterViewInit");
   }
@@ -47,8 +53,13 @@ OnDestroy {
     console.log("ngAfterViewChecked");
   }
 
+  // Sirve para limpiar la memoria al destruir un componente y su código
   ngOnDestroy(): void {
     console.log("ngOnDestroy");
+  }
+
+  increasePrice(): void {
+    this.currentPrice++;
   }
 
 }
